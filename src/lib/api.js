@@ -119,3 +119,22 @@ export async function sendGuidance({ userId, band, weakestTestId }) {
 
   return data
 }
+
+export async function setUserRole({ userId, role }) {
+  const res = await fetch(withBase('/api/set-role'), {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...await authHeaders(),
+    },
+    body: JSON.stringify({ userId, role }),
+  })
+
+  const data = await res.json().catch(() => null)
+
+  if (!res.ok || !data?.success) {
+    throw new Error(data?.error || `set-role failed: ${res.status}`)
+  }
+
+  return data
+}

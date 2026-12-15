@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { supabase } from '../lib/supabase'
-import { deleteTest as deleteTestApi, sendGuidance as sendGuidanceApi } from '../lib/api'
+import { deleteTest as deleteTestApi, sendGuidance as sendGuidanceApi, setUserRole as setUserRoleApi } from '../lib/api'
 import { calculateReadiness } from '../lib/readiness'
 
 const LOAD_ERROR = 'signal.loadError'
@@ -225,6 +225,14 @@ const useAdminStore = create((set, get) => ({
           : user),
       }))
     }
+    return result
+  },
+
+  setUserRole: async (userId, role) => {
+    const result = await setUserRoleApi({ userId, role })
+    set(state => ({
+      users: state.users?.map(user => user.id === userId ? { ...user, role: result.user.role } : user),
+    }))
     return result
   },
 

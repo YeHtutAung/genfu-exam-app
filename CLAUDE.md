@@ -359,6 +359,7 @@ genfu-exam-app/
 │   ├── explain.js              POST /api/explain — proxies question to Claude Sonnet, streams explanation back
 │   ├── upload-bundle.js        POST /api/upload-bundle — accepts multipart ZIP, unpacks, validates schema + images, returns preview payload
 │   └── confirm-upload.js       POST /api/confirm-upload — writes validated questions to Supabase DB and uploads images to Storage
+│   └── set-role.js             POST /api/set-role — admin-only; promotes/demotes a user (blocks self-demotion and removing the last admin)
 │
 ├── src/
 │   ├── main.jsx                Entry point — renders App into #root
