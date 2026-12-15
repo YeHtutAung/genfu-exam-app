@@ -4,12 +4,37 @@ import UserList from '../../components/admin/UserList'
 import Spinner from '../../components/ui/Spinner'
 import Button from '../../components/ui/Button'
 import { AdminTableSkeleton } from '../../components/ui/LoadingPanels'
+import Modal from '../../components/ui/Modal'
+import useToast from '../../components/ui/useToast'
+import useAdminStore from '../../store/adminStore'
+import useAuthStore from '../../store/authStore'
 import { useI18n } from '../../lib/i18n'
 
 export default function Users() {
   const { t } = useI18n()
   const { data: users, loading, error } = useAdmin('users')
   const [roleFilter, setRoleFilter] = useState('all')
+  const [roleChange, setRoleChange] = useState(null)
+  const [pendingUserId, setPendingUserId] = useState(null)
+  const currentUserId = useAuthStore(s => s.user?.id)
+  const setUserRole = useAdminStore(s => s.setUserRole)
+  const { showToast } = useToast()
+
+  const handleConfirmRole = async () => {
+    if (!roleChange) return
+    const { user, role } = roleChange
+    setRoleChange(null)
+    setPendingUserId(user.id)
+    try {
+      await setUserRole(user.id, role)
+      showToast(t('admin.roleUpdated', { email: user.email }), 'success')
+    } catch (err) {
+      const key = err.message?.startsWith('admin.') ? err.message : 'admin.roleUpdateError'
+      showToast(t(key), 'error')
+    } finally {
+      setPendingUserId(null)
+    }
+  }
 
   if (loading || !users) {
     return (
@@ -53,8 +78,23 @@ export default function Users() {
       {filtered.length === 0 ? (
         <p className="py-12 text-center text-text-secondary">{t('admin.noUsers')}</p>
       ) : (
-        <UserList users={filtered} />
+        <UserList
+          users={filtered}
+          currentUserId={currentUserId}
+          pendingUserId={pendingUserId}
+          onChangeRole={(user, role) => setRoleChange({ user, role })}
+        />
       )}
+
+      <Modal
+        isOpen={!!roleChange}
+        title={roleChange?.role === 'admin' ? t('admin.makeAdminTitle') : t('admin.removeAdminTitle')}
+        message={t(roleChange?.role === 'admin' ? 'admin.makeAdminMessage' : 'admin.removeAdminMessage', { email: roleChange?.user.email })}
+        confirmLabel={roleChange?.role === 'admin' ? t('admin.makeAdmin') : t('admin.removeAdmin')}
+        onConfirm={handleConfirmRole}
+        onCancel={() => setRoleChange(null)}
+        danger={roleChange?.role === 'user'}
+      />
     </div>
   )
 }
