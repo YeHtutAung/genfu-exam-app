@@ -6,6 +6,7 @@ import BookmarkButton from '../ui/BookmarkButton'
 import Icon from '../ui/Icon'
 import useReducedMotion from '../../hooks/useReducedMotion'
 import { useI18n } from '../../lib/i18n'
+import FuriganaText from '../ui/FuriganaText'
 
 export default function StudyCard({ question, onAnswer, userAnswer }) {
   const { t, field } = useI18n()
@@ -47,7 +48,7 @@ export default function StudyCard({ question, onAnswer, userAnswer }) {
 
       {/* Question text */}
       <p className="mb-3 font-jp text-[17px] font-medium leading-[1.65] text-text-primary sm:text-lg">
-        {field(question, 'question')}
+        <FuriganaText item={question} name="question" />
       </p>
 
       {/* Image */}
@@ -60,7 +61,7 @@ export default function StudyCard({ question, onAnswer, userAnswer }) {
       {/* Scenario context */}
       {isScenario && scenarioContext && (
         <p className="mb-4 rounded bg-warning/10 p-3 text-sm text-text-primary">
-          {scenarioContext}
+          <FuriganaText item={question} name="scenario_context" />
         </p>
       )}
 
@@ -100,7 +101,7 @@ export default function StudyCard({ question, onAnswer, userAnswer }) {
               </span>
             </p>
             <p className="text-sm text-text-primary leading-relaxed">
-              {hint}
+              <FuriganaText item={question} name="hint" />
             </p>
           </div>
         </motion.div>
@@ -150,15 +151,13 @@ function StandardAnswers({ questionId, onAnswer, showResult, userAnswer, correct
 }
 
 function ScenarioAnswers({ subQuestions, onAnswer, showResult, userAnswer, reduced }) {
-  const { field } = useI18n()
-
   return (
     <div className="space-y-3">
       {subQuestions.map(sq => (
         <div key={sq.id} className="rounded border border-theme-border bg-surface p-3">
           <p className="mb-2 text-sm text-text-primary">
             <span className="font-medium text-text-secondary">({sq.sub_number})</span>{' '}
-            {field(sq, 'text')}
+            <FuriganaText item={sq} name="text" />
           </p>
           <div className="flex flex-wrap gap-2">
             <StudyAnswerButton

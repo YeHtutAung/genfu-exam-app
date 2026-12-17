@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom'
 import useAuthStore from '../../store/authStore'
 import ThemeToggle from '../ui/ThemeToggle'
 import LanguageSelect from '../ui/LanguageSelect'
+import ReadingsToggle from '../ui/ReadingsToggle'
 import Button from '../ui/Button'
 import BrandMark from '../ui/BrandMark'
 import NotificationBell from './NotificationBell'
@@ -59,6 +60,7 @@ export default function Header({ theme, toggleTheme }) {
                   {t('common.admin')}
                 </Link>
               )}
+              <ReadingsToggle />
               <div className="hidden sm:block"><LanguageSelect compact /></div>
               <div className="hidden sm:block"><ThemeToggle theme={theme} onToggle={toggleTheme} /></div>
               <NotificationBell userId={user.id} />
@@ -76,6 +78,7 @@ export default function Header({ theme, toggleTheme }) {
             </>
           ) : (
             <>
+              <ReadingsToggle />
               <LanguageSelect compact />
               <ThemeToggle theme={theme} onToggle={toggleTheme} />
               <Button

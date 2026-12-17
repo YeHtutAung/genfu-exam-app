@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import ImageRenderer from '../signs/ImageRenderer'
 import BookmarkButton from '../ui/BookmarkButton'
 import { useI18n } from '../../lib/i18n'
+import FuriganaText from '../ui/FuriganaText'
 
 export default function QuestionCard({ question, onAnswer, showResult, userAnswer }) {
   const { t, field } = useI18n()
@@ -20,7 +21,7 @@ export default function QuestionCard({ question, onAnswer, showResult, userAnswe
 
       {/* Question text */}
       <p className="mb-3 font-jp text-[17px] font-medium leading-[1.65] text-text-primary sm:text-lg">
-        {field(question, 'question')}
+        <FuriganaText item={question} name="question" />
       </p>
 
       {/* Image */}
@@ -33,7 +34,7 @@ export default function QuestionCard({ question, onAnswer, showResult, userAnswe
       {/* Scenario context */}
       {isScenario && scenarioContext && (
         <p className="mb-4 rounded bg-warning/10 p-3 text-sm text-text-primary">
-          {scenarioContext}
+          <FuriganaText item={question} name="scenario_context" />
         </p>
       )}
 
@@ -84,7 +85,6 @@ function StandardAnswers({ questionId, onAnswer, showResult, userAnswer, correct
 }
 
 function ScenarioAnswers({ subQuestions, onAnswer, showResult, userAnswer }) {
-  const { field } = useI18n()
   // userAnswer is an object: { sub_id: boolean }
   const answers = userAnswer || {}
 
@@ -94,7 +94,7 @@ function ScenarioAnswers({ subQuestions, onAnswer, showResult, userAnswer }) {
         <div key={sq.id} className="rounded border border-theme-border bg-surface p-3">
           <p className="mb-2 text-sm text-text-primary">
             <span className="font-medium text-text-secondary">({sq.sub_number})</span>{' '}
-            {field(sq, 'text')}
+            <FuriganaText item={sq} name="text" />
           </p>
           <div className="flex flex-wrap gap-2">
             <AnswerButton

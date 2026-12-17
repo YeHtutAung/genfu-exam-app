@@ -34,7 +34,7 @@ function Toggle({ active, onClick }) {
 
 function Actions({ test, onToggleActive, onDelete }) {
   const { t } = useI18n()
-  return <div className="flex flex-wrap justify-end gap-2"><Button as={Link} to={`/study/${test.id}`} variant="outline" size="sm">{t('signal.preview')}</Button><Button onClick={() => onToggleActive(test.id, !test.active)} variant={test.active ? 'secondary' : 'primary'} size="sm">{test.active ? t('signal.disable') : t('signal.enable')}</Button><Button onClick={() => onDelete(test)} variant="outline" size="sm" className="border-wrong/40 text-wrong hover:bg-wrong/5">{t('signal.delete')}</Button></div>
+  return <div className="flex flex-wrap justify-end gap-2"><Button as={Link} to={`/study/${test.id}`} variant="outline" size="sm">{t('signal.preview')}</Button><Button as={Link} to={`/admin/tests/${test.id}/readings`} variant="outline" size="sm">{t('readings.manage')}</Button><Button onClick={() => onToggleActive(test.id, !test.active)} variant={test.active ? 'secondary' : 'primary'} size="sm">{test.active ? t('signal.disable') : t('signal.enable')}</Button><Button onClick={() => onDelete(test)} variant="outline" size="sm" className="border-wrong/40 text-wrong hover:bg-wrong/5">{t('signal.delete')}</Button></div>
 }
 
 function TestRow({ test, onToggleActive, onDelete }) {
