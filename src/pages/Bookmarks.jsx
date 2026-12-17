@@ -8,6 +8,7 @@ import Breadcrumbs from '../components/ui/Breadcrumbs'
 import Button from '../components/ui/Button'
 import Card from '../components/ui/Card'
 import { useI18n } from '../lib/i18n'
+import FuriganaText from '../components/ui/FuriganaText'
 
 export default function Bookmarks() {
   const { field, t } = useI18n()
@@ -32,6 +33,7 @@ export default function Bookmarks() {
             question_jp,
             question_en,
             question_my,
+            furigana,
             type,
             points,
             test_id,
@@ -140,7 +142,7 @@ export default function Bookmarks() {
                         {field(category, 'name', t('bookmarks.categoryFallback'))} · {field(test, 'title') || t('home.mockTest', { number: test?.test_number ?? '-' })}
                       </p>
                       <h2 className="mt-1 text-sm font-semibold text-text-primary">
-                        {t('common.questionShort')}{question?.question_number}. {field(question, 'question')}
+                        {t('common.questionShort')}{question?.question_number}. <FuriganaText item={question} name="question" />
                       </h2>
                       <p className="mt-1 text-xs text-text-secondary">
                         {question?.type === 'scenario' ? t('exam.scenario') : t('exam.standard')} · {question?.points}{t('common.points')}

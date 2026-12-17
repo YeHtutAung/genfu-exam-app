@@ -138,3 +138,25 @@ export async function setUserRole({ userId, role }) {
 
   return data
 }
+
+// Admin furigana management. action: load | preview | save | generate | glossary-list | glossary-add | glossary-delete
+export async function readingsRequest(action, payload = {}) {
+  const res = await fetch(withBase('/api/readings'), {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...await authHeaders(),
+    },
+    body: JSON.stringify({ action, ...payload }),
+  })
+
+  const data = await res.json().catch(() => null)
+
+  if (!res.ok || !data?.success) {
+    const error = new Error(data?.error || `readings failed: ${res.status}`)
+    error.problems = data?.problems || []
+    throw error
+  }
+
+  return data
+}

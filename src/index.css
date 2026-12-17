@@ -82,3 +82,15 @@
     @apply h-[50px] w-full rounded-xl border-[1.5px] border-theme-border bg-surface px-3.5 text-sm text-text-primary transition-shadow placeholder:text-[#9A9280] focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10;
   }
 }
+
+/* Furigana (readings over kanji) */
+.furigana-text {
+  line-height: 2.15;
+}
+ruby.furigana rt {
+  font-size: 0.52em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: rgb(var(--color-text-secondary));
+  user-select: none;
+}

@@ -8,13 +8,15 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "smoke:admin-auth": "node scripts/smoke-admin-auth.js"
+    "smoke:admin-auth": "node scripts/smoke-admin-auth.js",
+    "test:furigana": "node scripts/test-furigana.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.43.4",
     "canvas-confetti": "^1.9.4",
     "fflate": "^0.8.2",
     "framer-motion": "^12.38.0",
+    "kuromoji": "^0.1.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.23.1",

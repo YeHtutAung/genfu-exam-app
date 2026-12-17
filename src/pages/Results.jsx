@@ -11,6 +11,7 @@ import Button from '../components/ui/Button'
 import Card from '../components/ui/Card'
 import Badge from '../components/ui/Badge'
 import { useI18n } from '../lib/i18n'
+import FuriganaText from '../components/ui/FuriganaText'
 
 function buildResultCoach({ session, test, wrongCount, unansweredCount, timeTaken, t }) {
   const score = session.score ?? 0
@@ -368,7 +369,7 @@ function ReviewItem({ question, answerMap }) {
             <Badge tone="ai" className="mb-1 rounded">
               {t('exam.dangerScenario')} ({question.points}{t('common.points')})
             </Badge>
-            <p className="text-sm text-text-primary mt-1 font-jp">{field(question, 'question')}</p>
+            <p className="text-sm text-text-primary mt-1 font-jp"><FuriganaText item={question} name="question" /></p>
 
             {question.image && (
               <div className="my-2">
@@ -385,7 +386,7 @@ function ReviewItem({ question, answerMap }) {
                       {a?.is_correct ? '○' : '×'}
                     </span>
                     <span className="text-text-secondary">({sq.sub_number})</span>
-                    <span className="text-text-primary">{field(sq, 'text')}</span>
+                    <span className="text-text-primary"><FuriganaText item={sq} name="text" /></span>
                     <span className="text-text-secondary sm:ml-auto">
                       {t('common.yourAnswer')}: {a?.user_answer === true ? '○' : a?.user_answer === false ? '×' : '—'}
                       {' '}/ {t('common.correct')}: {sq.answer ? '○' : '×'}
@@ -413,7 +414,7 @@ function ReviewItem({ question, answerMap }) {
         <div className="min-w-0 flex-1">
           <p className="text-sm text-text-primary font-jp">
             <span className="font-medium text-text-secondary">{t('common.questionShort')}{question.question_number}.</span>{' '}
-            {field(question, 'question')}
+            <FuriganaText item={question} name="question" />
           </p>
 
           {question.image && (
@@ -432,7 +433,7 @@ function ReviewItem({ question, answerMap }) {
           </div>
 
           {!correct && hint && (
-            <p className="mt-1 text-xs text-primary">{hint}</p>
+            <p className="mt-1 text-xs text-primary"><FuriganaText item={question} name="hint" /></p>
           )}
         </div>
       </div>

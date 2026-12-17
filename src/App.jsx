@@ -27,6 +27,7 @@ const Tests = lazy(() => import('./pages/admin/Tests'))
 const Users = lazy(() => import('./pages/admin/Users'))
 const QuestionImages = lazy(() => import('./pages/admin/QuestionImages'))
 const Analytics = lazy(() => import('./pages/admin/Analytics'))
+const Readings = lazy(() => import('./pages/admin/Readings'))
 
 function AppRoutes({ theme, toggleTheme }) {
   const location = useLocation()
@@ -80,6 +81,7 @@ function AppRoutes({ theme, toggleTheme }) {
               <Route path="upload" element={<Upload />} />
               <Route path="upload/preview" element={<UploadPreview />} />
               <Route path="tests" element={<Tests />} />
+              <Route path="tests/:testId/readings" element={<Readings />} />
               <Route path="users" element={<Users />} />
               <Route path="analytics" element={<Analytics />} />
               <Route path="images" element={<QuestionImages />} />

@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import ThemeToggle from '../ui/ThemeToggle'
 import LanguageSelect from '../ui/LanguageSelect'
+import ReadingsToggle from '../ui/ReadingsToggle'
 import { useI18n } from '../../lib/i18n'
 
 export default function Footer({ theme, toggleTheme }) {
@@ -23,7 +24,7 @@ export default function Footer({ theme, toggleTheme }) {
       </nav>
       <div className="mx-auto hidden max-w-4xl items-center justify-between px-4 py-5 text-sm text-text-secondary sm:flex">
         <span>© 2026 Genfu Exam App</span>
-        <div className="flex items-center gap-3"><LanguageSelect /><ThemeToggle theme={theme} onToggle={toggleTheme} /></div>
+        <div className="flex items-center gap-3"><LanguageSelect /><ReadingsToggle /><ThemeToggle theme={theme} onToggle={toggleTheme} /></div>
       </div>
     </footer>
   )

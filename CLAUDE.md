@@ -157,6 +157,15 @@ answers
 
 ---
 
+## Furigana (readings over kanji)
+
+- Original `*_jp` text is never changed. Readings live in `questions.furigana` (`{question, hint, scenario_context}`) and `sub_questions.furigana` (`{text}`) as marked-up copies: `安全な{間隔|かんかく}をあける`.
+- Markup helpers: `src/lib/furigana.js` (parse, strip, validate). Stripping the markers must give back the original text exactly; the API refuses anything else.
+- Admin > Tests > Readings (`/admin/tests/:testId/readings`): generate with kuromoji on the server, review, edit, save. Default level 6 = only words with a kanji not taught in elementary school.
+- `furigana_glossary` table: fixed readings for traffic terms (longest match wins), applied on the next generate.
+- Learners: `FuriganaText` renders `<ruby>`; the Show furigana toggle (`readingsStore`, saved on the device) is on by default.
+- Tests: `npm run test:furigana`.
+
 ## Image Handling — Option D Hybrid
 
 Two render strategies based on `image_render` field in questions table:
@@ -360,6 +369,9 @@ genfu-exam-app/
 │   ├── upload-bundle.js        POST /api/upload-bundle — accepts multipart ZIP, unpacks, validates schema + images, returns preview payload
 │   └── confirm-upload.js       POST /api/confirm-upload — writes validated questions to Supabase DB and uploads images to Storage
 │   └── set-role.js             POST /api/set-role — admin-only; promotes/demotes a user (blocks self-demotion and removing the last admin)
+│   ├── readings.js             POST /api/readings — admin-only furigana: load / preview / save / generate + traffic glossary (Node.js runtime, kuromoji)
+│   ├── _furigana.js            Furigana generation (kuromoji + glossary + school-grade filter)
+│   └── _kanji-grades.js        The 1,026 elementary-school kanji by grade
 │
 ├── src/
 │   ├── main.jsx                Entry point — renders App into #root
