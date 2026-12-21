@@ -2,14 +2,13 @@ import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import ScoreCard from '../components/exam/ScoreCard'
-import ImageRenderer from '../components/signs/ImageRenderer'
+import ReviewItem from '../components/exam/ReviewItem'
 import Spinner from '../components/ui/Spinner'
 import PageTransition from '../components/ui/PageTransition'
 import StaggerList from '../components/ui/StaggerList'
 import Breadcrumbs from '../components/ui/Breadcrumbs'
 import Button from '../components/ui/Button'
 import Card from '../components/ui/Card'
-import Badge from '../components/ui/Badge'
 import { useI18n } from '../lib/i18n'
 
 function buildResultCoach({ session, test, wrongCount, unansweredCount, timeTaken, t }) {
@@ -348,94 +347,5 @@ export default function Results() {
         </div>
       </div>
     </PageTransition>
-  )
-}
-
-function ReviewItem({ question, answerMap }) {
-  const { t, field } = useI18n()
-  const isScenario = question.type === 'scenario'
-  const hint = field(question, 'hint')
-
-  if (isScenario) {
-    const allCorrect = question.sub_questions.every(sq => answerMap[sq.id]?.is_correct)
-    return (
-      <Card>
-        <div className="flex items-start gap-3">
-          <Badge tone={allCorrect ? 'correct' : 'wrong'} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full px-0 py-0 text-sm font-bold">
-            {allCorrect ? '○' : '×'}
-          </Badge>
-          <div className="min-w-0 flex-1">
-            <Badge tone="ai" className="mb-1 rounded">
-              {t('exam.dangerScenario')} ({question.points}{t('common.points')})
-            </Badge>
-            <p className="text-sm text-text-primary mt-1 font-jp">{field(question, 'question')}</p>
-
-            {question.image && (
-              <div className="my-2">
-                <ImageRenderer image={question.image} />
-              </div>
-            )}
-
-            <div className="mt-2 space-y-1">
-              {question.sub_questions.map(sq => {
-                const a = answerMap[sq.id]
-                return (
-                  <div key={sq.id} className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className={a?.is_correct ? 'text-correct font-semibold' : 'text-wrong font-semibold'}>
-                      {a?.is_correct ? '○' : '×'}
-                    </span>
-                    <span className="text-text-secondary">({sq.sub_number})</span>
-                    <span className="text-text-primary">{field(sq, 'text')}</span>
-                    <span className="text-text-secondary sm:ml-auto">
-                      {t('common.yourAnswer')}: {a?.user_answer === true ? '○' : a?.user_answer === false ? '×' : '—'}
-                      {' '}/ {t('common.correct')}: {sq.answer ? '○' : '×'}
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        </div>
-      </Card>
-    )
-  }
-
-  // Standard question
-  const a = answerMap[question.id]
-  const correct = a?.is_correct
-
-  return (
-    <Card>
-        <div className="flex items-start gap-3">
-          <Badge tone={correct ? 'correct' : 'wrong'} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full px-0 py-0 text-sm font-bold">
-            {correct ? '○' : '×'}
-          </Badge>
-        <div className="min-w-0 flex-1">
-          <p className="text-sm text-text-primary font-jp">
-            <span className="font-medium text-text-secondary">{t('common.questionShort')}{question.question_number}.</span>{' '}
-            {field(question, 'question')}
-          </p>
-
-          {question.image && (
-            <div className="my-2">
-              <ImageRenderer image={question.image} />
-            </div>
-          )}
-
-          <div className="mt-1 flex flex-wrap gap-2 text-xs sm:gap-4">
-            <span className={a?.user_answer === question.answer ? 'text-correct font-semibold' : 'text-wrong font-semibold'}>
-              {t('common.yourAnswer')}: {a?.user_answer === true ? '○' : a?.user_answer === false ? '×' : t('exam.unansweredAnswer')}
-            </span>
-            <span className="text-text-secondary">
-              {t('common.correct')}: {question.answer ? '○' : '×'}
-            </span>
-          </div>
-
-          {!correct && hint && (
-            <p className="mt-1 text-xs text-primary">{hint}</p>
-          )}
-        </div>
-      </div>
-    </Card>
   )
 }

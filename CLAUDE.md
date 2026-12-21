@@ -77,6 +77,8 @@ Supabase
 /admin/upload/preview → Upload preview + confirm
 /admin/tests         → Manage tests (enable/disable)
 /admin/users         → View users + progress
+/admin/users/:userId → Student detail: readiness, score trend, per-test summary, repeated mistakes, attempt history
+/admin/users/:userId/attempts/:sessionId → One attempt, question by question with points earned
 ```
 
 ---
@@ -154,6 +156,17 @@ answers
   user_answer boolean
   is_correct boolean
 ```
+
+---
+
+## Admin student attempts
+
+- Points per question are not stored. `src/lib/attempts.js` works them out from `answers`
+  with the scoring rules above (scenario = full points only when all sub-questions are right).
+- Data comes from `exam_sessions`, `answers`, `questions`, `sub_questions` through existing admin RLS;
+  `src/hooks/useStudentReport.js` pages past PostgREST's 1000-row limit.
+- Not recorded today: time per question, exam vs simulation, answers of unfinished attempts.
+- Check the helpers with `npm run test:attempts`.
 
 ---
 

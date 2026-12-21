@@ -59,3 +59,17 @@ export const readinessPresentation = {
   almost: { color: '#E4890F' },
   needs: { color: '#E23B2E' },
 }
+
+export function readinessBandLabel(band, t) {
+  return t(`signal.${band === 'ready' ? 'readyBand' : band === 'almost' ? 'almostBand' : 'needsBand'}`)
+}
+
+// The guidance text an admin sends for a learner's readiness band.
+export function guidanceRecommendation({ band, weakestTest }, t, field) {
+  if (band === 'ready') return t('signal.guidanceReady')
+  if (band === 'almost') {
+    const test = field(weakestTest, 'title') || t('home.mockTest', { number: weakestTest?.test_number || '-' })
+    return t('signal.guidanceAlmost', { test })
+  }
+  return t('signal.guidanceNeeds')
+}

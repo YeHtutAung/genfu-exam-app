@@ -1192,17 +1192,67 @@ const sessionTranslations = {
   my: { exam: { sessionNotReady: 'စာမေးပွဲ session ကို ပြင်ဆင်၍ မရပါ။ ထပ်မံကြိုးစားပါ။' } },
 }
 
+const studentTranslations = {
+  ja: {
+    student: {
+      eyebrow: '受講者の詳細', viewAttempts: '受験履歴', joined: '登録日 {date}', lastActive: '最終受験 {date}',
+      latestScore: '最新の点数', pointsToPass: '合格まであと{count}点', atPassLine: '合格ライン以上', testsPassed: '合格したテスト', ofTotal: '{count} / {total}',
+      unfinishedCount: '未完了 {count}回', lastAttempt: '最終受験', lastGuidance: '前回の案内 {date}',
+      scoreTrend: '点数の推移', scoreTrendEmpty: '完了した試験はまだありません', perTest: 'テスト別の成績', result: '結果', notYet: '未合格',
+      repeatedMistakes: '繰り返し間違えた問題', repeatedMistakesHint: '2回以上間違えた、または未回答だった問題です。', repeatedNone: '2回以上間違えた問題はありません', missedCount: '{total}回中{count}回ミス', moreRepeated: 'ほかに{count}問あります',
+      history: '受験履歴', allTests: 'すべてのテスト', date: '日時', mode: 'モード', score: '点数', timeTaken: '所要時間', answerCounts: '正解 / 不正解 / 未回答', view: '詳細',
+      noAttempts: '受験記録はまだありません', notFinished: '未完了', notFound: '受講者が見つかりません',
+      attemptEyebrow: '{order}回目の受験', backToStudent: '受講者に戻る', attemptNotFound: 'この受験記録が見つかりません', breakdown: '問題ごとの結果',
+      studentAnswer: '受講者の回答', pointsEarned: '{earned}/{possible}点', missedBefore: '以前も間違えた', noneMatch: '該当する問題はありません',
+      notFinishedBody: 'この受験は途中で終了したため、回答は保存されていません。', noAnswersBody: 'この受験には保存された回答がありません。',
+      scoreMismatch: '保存された点数（{saved}点）が、保存された回答から計算した点数（{worked}点）と一致しません。', scoreMismatchShort: '保存された点数が回答と一致しません',
+    },
+  },
+  en: {
+    student: {
+      eyebrow: 'Student detail', viewAttempts: 'Attempts', joined: 'Joined {date}', lastActive: 'last attempt {date}',
+      latestScore: 'Latest score', pointsToPass: '{count} points short of passing', atPassLine: 'At or above the pass line', testsPassed: 'Tests passed', ofTotal: '{count} of {total}',
+      unfinishedCount: '{count} not finished', lastAttempt: 'Last attempt', lastGuidance: 'Last guidance {date}',
+      scoreTrend: 'Score trend', scoreTrendEmpty: 'No finished exams yet', perTest: 'By test', result: 'Result', notYet: 'Not yet',
+      repeatedMistakes: 'Repeated mistakes', repeatedMistakesHint: 'Questions this student got wrong or left blank in two or more attempts.', repeatedNone: 'No question has been missed more than once', missedCount: 'Missed {count} of {total}', moreRepeated: '{count} more questions',
+      history: 'Attempt history', allTests: 'All tests', date: 'Date', mode: 'Mode', score: 'Score', timeTaken: 'Time taken', answerCounts: 'Right / wrong / blank', view: 'View',
+      noAttempts: 'No attempts yet', notFinished: 'Not finished', notFound: 'Student not found',
+      attemptEyebrow: 'Attempt {order}', backToStudent: 'Back to student', attemptNotFound: 'This attempt could not be found', breakdown: 'Question by question',
+      studentAnswer: "Student's answer", pointsEarned: '{earned}/{possible} pts', missedBefore: 'Missed before', noneMatch: 'No questions match this filter',
+      notFinishedBody: 'This attempt was left before the end, so no answers were saved.', noAnswersBody: 'No answers were saved for this attempt.',
+      scoreMismatch: 'The saved score ({saved}) does not match the score worked out from the saved answers ({worked}).', scoreMismatchShort: 'Saved score does not match the answers',
+    },
+  },
+  my: {
+    student: {
+      eyebrow: 'ကျောင်းသား အသေးစိတ်', viewAttempts: 'ဖြေဆိုမှုများ', joined: 'စာရင်းသွင်းသည့်ရက် {date}', lastActive: 'နောက်ဆုံးဖြေဆိုသည့်ရက် {date}',
+      latestScore: 'နောက်ဆုံးရမှတ်', pointsToPass: 'အောင်ရန် {count} မှတ် လိုသည်', atPassLine: 'အောင်မှတ် နှင့်အထက်', testsPassed: 'အောင်ပြီးသော စာမေးပွဲ', ofTotal: '{total} ခုတွင် {count} ခု',
+      unfinishedCount: 'မပြီးဆုံးသေး {count} ကြိမ်', lastAttempt: 'နောက်ဆုံးဖြေဆိုမှု', lastGuidance: 'နောက်ဆုံးလမ်းညွှန် {date}',
+      scoreTrend: 'ရမှတ် ပြောင်းလဲမှု', scoreTrendEmpty: 'ပြီးဆုံးသော စာမေးပွဲ မရှိသေးပါ', perTest: 'စာမေးပွဲအလိုက်', result: 'ရလဒ်', notYet: 'မအောင်သေး',
+      repeatedMistakes: 'ထပ်ခါထပ်ခါ မှားသော မေးခွန်းများ', repeatedMistakesHint: 'ဖြေဆိုမှု ၂ ကြိမ်နှင့်အထက်တွင် မှားခဲ့သော သို့မဟုတ် မဖြေခဲ့သော မေးခွန်းများ။', repeatedNone: 'တစ်ကြိမ်ထက်ပို၍ မှားသော မေးခွန်း မရှိပါ', missedCount: '{total} ကြိမ်တွင် {count} ကြိမ် မှား', moreRepeated: 'နောက်ထပ် မေးခွန်း {count} ခု',
+      history: 'ဖြေဆိုမှု မှတ်တမ်း', allTests: 'စာမေးပွဲအားလုံး', date: 'ရက်စွဲ', mode: 'မုဒ်', score: 'ရမှတ်', timeTaken: 'ကြာချိန်', answerCounts: 'မှန် / မှား / မဖြေ', view: 'ကြည့်ရန်',
+      noAttempts: 'ဖြေဆိုမှု မရှိသေးပါ', notFinished: 'မပြီးဆုံးသေး', notFound: 'ကျောင်းသား မတွေ့ပါ',
+      attemptEyebrow: '{order} ကြိမ်မြောက် ဖြေဆိုမှု', backToStudent: 'ကျောင်းသားထံ ပြန်သွားရန်', attemptNotFound: 'ဤဖြေဆိုမှုကို မတွေ့ပါ', breakdown: 'မေးခွန်းအလိုက် ရလဒ်',
+      studentAnswer: 'ကျောင်းသား၏ အဖြေ', pointsEarned: '{possible} မှတ်တွင် {earned} မှတ်', missedBefore: 'ယခင်ကလည်း မှားခဲ့', noneMatch: 'ကိုက်ညီသော မေးခွန်း မရှိပါ',
+      notFinishedBody: 'ဤဖြေဆိုမှုကို အဆုံးမသတ်မီ ထွက်သွားသဖြင့် အဖြေများ မသိမ်းထားပါ။', noAnswersBody: 'ဤဖြေဆိုမှုအတွက် သိမ်းထားသော အဖြေ မရှိပါ။',
+      scoreMismatch: 'သိမ်းထားသော ရမှတ် ({saved}) သည် သိမ်းထားသော အဖြေများမှ တွက်ချက်ထားသော ရမှတ် ({worked}) နှင့် မကိုက်ညီပါ။', scoreMismatchShort: 'သိမ်းထားသော ရမှတ်သည် အဖြေများနှင့် မကိုက်ညီပါ',
+    },
+  },
+}
+
 function getNestedValue(source, path) {
   return path.split('.').reduce((value, key) => value?.[key], source)
 }
 
 export function translate(language, key, params = {}) {
   const value =
+    getNestedValue(studentTranslations[language], key) ??
     getNestedValue(sessionTranslations[language], key) ??
     getNestedValue(notificationTranslations[language], key) ??
     getNestedValue(signalTranslations[language], key) ??
     getNestedValue(extraTranslations[language], key) ??
     getNestedValue(translations[language], key) ??
+    getNestedValue(studentTranslations[FALLBACK_LANGUAGE], key) ??
     getNestedValue(sessionTranslations[FALLBACK_LANGUAGE], key) ??
     getNestedValue(notificationTranslations[FALLBACK_LANGUAGE], key) ??
     getNestedValue(signalTranslations[FALLBACK_LANGUAGE], key) ??

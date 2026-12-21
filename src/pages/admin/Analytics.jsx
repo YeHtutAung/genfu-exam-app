@@ -7,24 +7,15 @@ import Badge from '../../components/ui/Badge'
 import Card from '../../components/ui/Card'
 import Modal from '../../components/ui/Modal'
 import useToast from '../../components/ui/useToast'
-import { readinessPresentation } from '../../lib/readiness'
+import { guidanceRecommendation, readinessBandLabel, readinessPresentation } from '../../lib/readiness'
 import { useI18n } from '../../lib/i18n'
 import { supabase } from '../../lib/supabase'
+import { Link } from 'react-router-dom'
 
 const filterKeys = ['all', 'ready', 'almost', 'needs']
 
-function bandLabel(band, t) {
-  return t(`signal.${band === 'ready' ? 'readyBand' : band === 'almost' ? 'almostBand' : 'needsBand'}`)
-}
-
-function recommendation(user, t, field) {
-  if (user.band === 'ready') return t('signal.guidanceReady')
-  if (user.band === 'almost') {
-    const test = field(user.weakestTest, 'title') || t('home.mockTest', { number: user.weakestTest?.test_number || '-' })
-    return t('signal.guidanceAlmost', { test })
-  }
-  return t('signal.guidanceNeeds')
-}
+const bandLabel = readinessBandLabel
+const recommendation = guidanceRecommendation
 
 export default function Analytics() {
   const { t, field } = useI18n()
@@ -118,11 +109,11 @@ function Readiness({ user }) {
 function AnalyticsRow({ user, sending, onSend }) {
   const { t, field } = useI18n()
   const status = user.guidance ? t(user.guidance.read_at ? 'signal.guidanceRead' : 'signal.guidanceDelivered') : null
-  return <tr className="border-b border-theme-border last:border-0"><td className="px-4 py-4 font-semibold text-text-primary">{user.email}</td><td className="px-4 py-4"><Readiness user={user} /></td><td className="num px-4 py-4 font-bold text-text-primary">{user.bestScore ?? '—'}</td><td className="num px-4 py-4 text-text-primary">{user.passRate}%</td><td className="max-w-xs px-4 py-4 text-xs leading-relaxed text-text-secondary">{recommendation(user, t, field)}</td><td className="px-4 py-4"><Button onClick={() => onSend(user)} disabled={sending === user.id} size="sm" className={user.band === 'ready' ? '' : 'bg-[#17150F] hover:bg-[#33302A]'}>{user.band === 'ready' ? t('signal.sendReady') : t('signal.sendGuide')}</Button>{status && <p className="mt-1.5 text-center text-[11px] font-semibold text-text-secondary">{status}</p>}</td></tr>
+  return <tr className="border-b border-theme-border last:border-0"><td className="px-4 py-4 font-semibold text-text-primary"><Link to={`/admin/users/${user.id}`} className="hover:text-primary hover:underline">{user.email}</Link></td><td className="px-4 py-4"><Readiness user={user} /></td><td className="num px-4 py-4 font-bold text-text-primary">{user.bestScore ?? '—'}</td><td className="num px-4 py-4 text-text-primary">{user.passRate}%</td><td className="max-w-xs px-4 py-4 text-xs leading-relaxed text-text-secondary">{recommendation(user, t, field)}</td><td className="px-4 py-4"><Button onClick={() => onSend(user)} disabled={sending === user.id} size="sm" className={user.band === 'ready' ? '' : 'bg-[#17150F] hover:bg-[#33302A]'}>{user.band === 'ready' ? t('signal.sendReady') : t('signal.sendGuide')}</Button>{status && <p className="mt-1.5 text-center text-[11px] font-semibold text-text-secondary">{status}</p>}</td></tr>
 }
 
 function AnalyticsCard({ user, sending, onSend }) {
   const { t, field } = useI18n()
   const status = user.guidance ? t(user.guidance.read_at ? 'signal.guidanceRead' : 'signal.guidanceDelivered') : null
-  return <Card><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="truncate text-sm font-bold text-text-primary">{user.email}</p><Badge className="mt-1">{t('signal.bestBadge', { score: user.bestScore ?? '—', rate: user.passRate })}</Badge></div><Readiness user={user} /></div><p className="mt-3 text-xs leading-relaxed text-text-secondary">{recommendation(user, t, field)}</p><Button onClick={() => onSend(user)} disabled={sending === user.id} size="sm" className={`mt-3 w-full ${user.band === 'ready' ? '' : 'bg-[#17150F] hover:bg-[#33302A]'}`}>{user.band === 'ready' ? t('signal.sendReady') : t('signal.sendGuide')}</Button>{status && <p className="mt-2 text-center text-[11px] font-semibold text-text-secondary">{status}</p>}</Card>
+  return <Card><div className="flex items-start justify-between gap-3"><div className="min-w-0"><Link to={`/admin/users/${user.id}`} className="block truncate text-sm font-bold text-text-primary hover:text-primary hover:underline">{user.email}</Link><Badge className="mt-1">{t('signal.bestBadge', { score: user.bestScore ?? '—', rate: user.passRate })}</Badge></div><Readiness user={user} /></div><p className="mt-3 text-xs leading-relaxed text-text-secondary">{recommendation(user, t, field)}</p><Button onClick={() => onSend(user)} disabled={sending === user.id} size="sm" className={`mt-3 w-full ${user.band === 'ready' ? '' : 'bg-[#17150F] hover:bg-[#33302A]'}`}>{user.band === 'ready' ? t('signal.sendReady') : t('signal.sendGuide')}</Button>{status && <p className="mt-2 text-center text-[11px] font-semibold text-text-secondary">{status}</p>}</Card>
 }

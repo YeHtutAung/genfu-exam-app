@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "smoke:admin-auth": "node scripts/smoke-admin-auth.js"
+    "smoke:admin-auth": "node scripts/smoke-admin-auth.js",
+    "test:attempts": "node scripts/test-attempts.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.43.4",
