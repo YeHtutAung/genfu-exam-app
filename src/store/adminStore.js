@@ -153,27 +153,38 @@ const useAdminStore = create((set, get) => ({
       set({ usersError: LOAD_ERROR, usersLoading: false })
       return
     }
-    const { data: sessions, error: sErr } = await supabase
-      .from('exam_sessions')
-      .select('user_id, score')
-      .eq('mode', 'exam')
-      .not('score', 'is', null)
-    if (sErr) {
-      set({ usersError: 'signal.sessionLoadError', usersLoading: false })
-      return
+    // Page through sessions: PostgREST caps each response at 1000 rows.
+    const sessions = []
+    for (let from = 0; ; from += 1000) {
+      const { data, error: sErr } = await supabase
+        .from('exam_sessions')
+        .select('user_id, test_id, mode, score, passed, completed_at')
+        .not('completed_at', 'is', null)
+        .order('completed_at', { ascending: true })
+        .range(from, from + 999)
+      if (sErr) {
+        set({ usersError: 'signal.sessionLoadError', usersLoading: false })
+        return
+      }
+      sessions.push(...(data || []))
+      if (!data || data.length < 1000) break
     }
     const statsMap = {}
-    for (const s of sessions || []) {
-      if (!statsMap[s.user_id]) statsMap[s.user_id] = { count: 0, best: null }
-      statsMap[s.user_id].count++
-      if (statsMap[s.user_id].best === null || s.score > statsMap[s.user_id].best) {
-        statsMap[s.user_id].best = s.score
-      }
+    for (const s of sessions) {
+      if (!statsMap[s.user_id]) statsMap[s.user_id] = { count: 0, best: null, lastAt: null, passedTests: new Set() }
+      const entry = statsMap[s.user_id]
+      entry.lastAt = s.completed_at
+      if (s.mode !== 'exam' || s.score === null) continue
+      entry.count++
+      if (entry.best === null || s.score > entry.best) entry.best = s.score
+      if (s.passed) entry.passedTests.add(s.test_id)
     }
     const users = (profiles || []).map(p => ({
       ...p,
       exam_count: statsMap[p.id]?.count ?? 0,
       best_score: statsMap[p.id]?.best ?? null,
+      last_attempt_at: statsMap[p.id]?.lastAt ?? null,
+      tests_passed: statsMap[p.id]?.passedTests.size ?? 0,
     }))
     set({ users, usersLoading: false })
   },
