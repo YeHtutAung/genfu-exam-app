@@ -92,7 +92,7 @@ export default function StudyCard({ question, onAnswer, userAnswer }) {
           transition={{ duration: 0.3, type: 'spring', stiffness: 200 }}
           style={{ overflow: 'hidden' }}
         >
-          <div className="mt-3 rounded-xl border border-[#F4E0BC] bg-[#FDF3E3] p-3">
+          <div className="mt-3 rounded-xl border border-tint-warning-edge bg-tint-warning p-3">
             <p className="mb-1 text-xs">
               <span className="inline-flex items-center gap-1 font-medium text-warning">
                 <Icon name="lightbulb" className="h-4 w-4" />
@@ -203,21 +203,21 @@ function StudyAnswerButton({ label, value, userAnswer, correctAnswer, showResult
 
   if (showResult) {
     if (isUserCorrect) {
-      stateClasses = 'border-correct bg-[#E7F6ED] text-correct font-semibold'
+      stateClasses = 'border-correct bg-tint-correct text-correct font-semibold'
       animateProps = reduced ? {} : { scale: [1, 1.05, 1] }
       label_suffix = <span className="ml-2 text-xs">✓ {t('common.correct')}</span>
     } else if (isUserWrong) {
-      stateClasses = 'border-wrong bg-[#FDECEA] text-wrong font-semibold'
+      stateClasses = 'border-wrong bg-tint-wrong text-wrong font-semibold'
       animateProps = reduced ? {} : { x: [-8, 8, -8, 8, 0] }
       label_suffix = <span className="text-xs ml-1">{t('study.yourAnswer')}</span>
     } else if (isCorrectNotSelected) {
-      stateClasses = 'border-correct bg-[#E7F6ED] text-correct font-semibold'
+      stateClasses = 'border-correct bg-tint-correct text-correct font-semibold'
       label_suffix = <span className="text-xs ml-1">✓</span>
     } else {
       stateClasses = 'border-theme-border bg-bg text-text-secondary'
     }
   } else if (isUserAnswer) {
-    stateClasses = 'border-primary bg-[#EEF1FE] text-primary ring-4 ring-primary/10 font-semibold'
+    stateClasses = 'border-primary bg-tint-primary text-primary ring-4 ring-primary/10 font-semibold'
   } else {
     stateClasses = 'border-theme-border bg-bg text-text-secondary hover:bg-surface'
   }

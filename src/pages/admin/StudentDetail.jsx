@@ -17,7 +17,7 @@ import { Counts, ResultBadge, ScoreValue } from '../../components/admin/AttemptB
 
 function Stat({ label, children, hint }) {
   return (
-    <div className="rounded-xl bg-[#FAF8F3] p-3 dark:bg-surface">
+    <div className="rounded-xl bg-subtle p-3">
       <p className="text-[11px] font-semibold text-text-secondary">{label}</p>
       <div className="mt-1 text-lg font-extrabold text-text-primary">{children}</div>
       {hint && <p className="mt-0.5 text-[11px] text-text-secondary">{hint}</p>}
@@ -137,7 +137,7 @@ export default function StudentDetail() {
         ) : (
           <div className="mt-3 overflow-x-auto rounded-2xl border border-theme-border bg-surface">
             <table className="w-full min-w-[560px] text-left text-sm">
-              <thead className="border-b border-theme-border bg-[#FAF8F3] text-xs text-text-secondary dark:bg-surface">
+              <thead className="border-b border-theme-border bg-subtle text-xs text-text-secondary">
                 <tr>
                   <th className="px-4 py-3">{t('signal.tableTest')}</th>
                   <th className="px-4 py-3 text-right">{t('signal.examAttempts')}</th>
@@ -215,7 +215,7 @@ export default function StudentDetail() {
           <>
             <div className="mt-3 hidden overflow-x-auto rounded-2xl border border-theme-border bg-surface lg:block">
               <table className="w-full min-w-[820px] text-left text-sm">
-                <thead className="border-b border-theme-border bg-[#FAF8F3] text-xs text-text-secondary dark:bg-surface">
+                <thead className="border-b border-theme-border bg-subtle text-xs text-text-secondary">
                   <tr>
                     <th className="px-4 py-3">#</th>
                     <th className="px-4 py-3">{t('student.date')}</th>

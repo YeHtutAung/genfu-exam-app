@@ -1,7 +1,7 @@
 const variants = {
   primary: 'bg-primary text-white shadow-sm shadow-primary/25 hover:bg-primary-hover',
-  secondary: 'bg-[#EAE5D8] text-text-primary hover:bg-[#DDD6C7]',
-  outline: 'border-[1.5px] border-[#D9D2C4] bg-surface text-text-primary hover:border-primary/50 hover:bg-primary/5',
+  secondary: 'bg-muted text-text-primary hover:bg-muted-hover',
+  outline: 'border-[1.5px] border-edge bg-surface text-text-primary hover:border-primary/50 hover:bg-primary/5',
   success: 'bg-correct text-white shadow-sm shadow-correct/20 hover:bg-correct/90',
   danger: 'bg-wrong text-white shadow-sm shadow-wrong/20 hover:bg-wrong/90',
   ghost: 'text-primary hover:bg-primary/10',

@@ -128,13 +128,13 @@ function AnswerButton({ label, selected, correct, wrong, onClick, disabled, smal
   let stateClasses = ''
 
   if (correct) {
-    stateClasses = 'border-correct bg-[#E7F6ED] text-correct font-semibold'
+    stateClasses = 'border-correct bg-tint-correct text-correct font-semibold'
   } else if (wrong) {
-    stateClasses = 'border-wrong bg-[#FDECEA] text-wrong font-semibold'
+    stateClasses = 'border-wrong bg-tint-wrong text-wrong font-semibold'
   } else if (selected) {
-    stateClasses = 'border-primary bg-[#EEF1FE] text-primary ring-4 ring-primary/10 font-semibold'
+    stateClasses = 'border-primary bg-tint-primary text-primary ring-4 ring-primary/10 font-semibold'
   } else {
-    stateClasses = 'border-[#D9D2C4] bg-surface text-[#9A9280] hover:bg-[#FAF8F3]'
+    stateClasses = 'border-edge bg-surface text-[#9A9280] hover:bg-subtle'
   }
 
   const cursorClass = disabled ? 'cursor-default' : 'cursor-pointer'

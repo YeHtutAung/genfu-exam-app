@@ -82,17 +82,17 @@ export default function Login() {
 
           <section className="mt-7">
             {mode !== 'reset' && (
-              <div className="mb-5 grid grid-cols-2 rounded-[14px] bg-[#EAE5D8] p-1">
+              <div className="mb-5 grid grid-cols-2 rounded-[14px] bg-muted p-1">
                 {['login', 'register'].map(tab => (
-                  <button key={tab} type="button" onClick={() => switchMode(tab)} className={`min-h-10 rounded-[11px] text-sm font-bold transition-all ${mode === tab ? 'bg-white text-text-primary shadow-sm' : 'text-text-secondary'}`}>
+                  <button key={tab} type="button" onClick={() => switchMode(tab)} className={`min-h-10 rounded-[11px] text-sm font-bold transition-all ${mode === tab ? 'bg-white text-text-primary shadow-sm dark:bg-bg' : 'text-text-secondary'}`}>
                     {tab === 'login' ? t('common.login') : t('login.register')}
                   </button>
                 ))}
               </div>
             )}
 
-            {(authError || validationError) && <div className="mb-4 rounded-xl border border-wrong/20 bg-[#FDECEA] p-3 text-sm text-wrong">{validationError || authError}</div>}
-            {confirmationSent && <div className="mb-4 rounded-xl border border-correct/20 bg-[#E7F6ED] p-3 text-sm text-correct">{mode === 'reset' ? t('login.resetSent') : t('login.confirmationSent')}</div>}
+            {(authError || validationError) && <div className="mb-4 rounded-xl border border-wrong/20 bg-tint-wrong p-3 text-sm text-wrong">{validationError || authError}</div>}
+            {confirmationSent && <div className="mb-4 rounded-xl border border-correct/20 bg-tint-correct p-3 text-sm text-correct">{mode === 'reset' ? t('login.resetSent') : t('login.confirmationSent')}</div>}
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <Field id="email" label={t('login.email')} type="email" value={email} onChange={setEmail} />

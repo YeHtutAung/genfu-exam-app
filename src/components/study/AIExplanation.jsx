@@ -28,7 +28,7 @@ export default function AIExplanation({ questionJp, hintJp }) {
   }
 
   return (
-    <div className="mt-3 rounded-xl border border-[#E3D9FB] bg-[#F5F1FE] p-4 shadow-sm">
+    <div className="mt-3 rounded-xl border border-tint-ai-edge bg-tint-ai p-4 shadow-sm">
       {/* Header row */}
       <div className="flex items-center gap-2 mb-2">
         <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-ai text-white">

@@ -164,7 +164,7 @@ function LearnerDashboard({ tests, progress, field }) {
             <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.12em]">{t('home.readyScore')}</p>
           </div>
         </div>
-        <div className="mt-5 h-2 overflow-hidden rounded-full bg-[#EAE5D8]">
+        <div className="mt-5 h-2 overflow-hidden rounded-full bg-muted">
           <div
             className="h-full rounded-full transition-all"
             style={{ width: `${dashboard.readinessScore}%`, backgroundColor: readinessPresentation[dashboard.readinessBand].color }}
@@ -509,7 +509,7 @@ export default function Home() {
                         {/* Top row */}
                         <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-start sm:justify-between">
                           <div className="flex min-w-0 gap-3">
-                            <div className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl bg-[#EEF1FE] text-primary">
+                            <div className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl bg-tint-primary text-primary">
                               <Icon name="book" className="h-5 w-5" />
                             </div>
                             <div className="min-w-0">
