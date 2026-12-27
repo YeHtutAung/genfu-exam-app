@@ -5,6 +5,7 @@ import LanguageSelect from '../ui/LanguageSelect'
 import Button from '../ui/Button'
 import BrandMark from '../ui/BrandMark'
 import NotificationBell from './NotificationBell'
+import AccountMenu from './AccountMenu'
 import { useI18n } from '../../lib/i18n'
 
 export default function Header({ theme, toggleTheme }) {
@@ -62,7 +63,8 @@ export default function Header({ theme, toggleTheme }) {
               <div className="hidden sm:block"><LanguageSelect compact /></div>
               <div className="hidden sm:block"><ThemeToggle theme={theme} onToggle={toggleTheme} /></div>
               <NotificationBell userId={user.id} />
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#17150F] text-xs font-bold text-white">
+              <div className="sm:hidden"><AccountMenu theme={theme} toggleTheme={toggleTheme} /></div>
+              <div className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#17150F] text-xs font-bold text-white sm:flex">
                 {initials}
               </div>
               <Button

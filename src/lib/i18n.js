@@ -40,6 +40,13 @@ const translations = {
     language: {
       label: '言語',
     },
+    account: {
+      menu: 'アカウントメニュー',
+      theme: 'テーマ',
+      light: 'ライト',
+      dark: 'ダーク',
+      logoutError: 'ログアウトできませんでした。もう一度お試しください。',
+    },
     home: {
       eyebrow: '練習テスト',
       title: 'カテゴリを選択',
@@ -219,6 +226,13 @@ const translations = {
     language: {
       label: 'Language',
     },
+    account: {
+      menu: 'Account menu',
+      theme: 'Theme',
+      light: 'Light',
+      dark: 'Dark',
+      logoutError: 'Could not log out. Please try again.',
+    },
     home: {
       eyebrow: 'Practice Tests',
       title: 'Choose a category',
@@ -397,6 +411,13 @@ const translations = {
     },
     language: {
       label: 'ဘာသာစကား',
+    },
+    account: {
+      menu: 'အကောင့်မီနူး',
+      theme: 'အပြင်အဆင်',
+      light: 'အလင်း',
+      dark: 'အမှောင်',
+      logoutError: 'ထွက်၍မရပါ။ ထပ်မံကြိုးစားပါ။',
     },
     home: {
       eyebrow: 'လေ့ကျင့်စာမေးပွဲ',

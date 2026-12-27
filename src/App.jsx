@@ -77,7 +77,7 @@ function AppRoutes({ theme, toggleTheme }) {
             } />
 
             {/* Admin only */}
-            <Route path="/admin" element={<ProtectedRoute adminOnly><AdminLayout /></ProtectedRoute>}>
+            <Route path="/admin" element={<ProtectedRoute adminOnly><AdminLayout theme={theme} toggleTheme={toggleTheme} /></ProtectedRoute>}>
               <Route index element={<AdminDashboard />} />
               <Route path="upload" element={<Upload />} />
               <Route path="upload/preview" element={<UploadPreview />} />
