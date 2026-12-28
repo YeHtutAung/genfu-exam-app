@@ -74,7 +74,7 @@ export default function Analytics() {
       <div className="mt-6 overflow-hidden rounded-2xl border border-theme-border bg-surface">
         <div className="hidden overflow-x-auto lg:block">
           <table className="w-full min-w-[900px] text-left text-sm">
-            <thead className="border-b border-theme-border bg-[#FAF8F3] text-xs text-text-secondary"><tr><th className="px-4 py-3">{t('signal.user')}</th><th className="px-4 py-3">{t('signal.readiness')}</th><th className="px-4 py-3">{t('signal.bestScore')}</th><th className="px-4 py-3">{t('signal.passRate')}</th><th className="px-4 py-3">{t('signal.recommendedAction')}</th><th className="px-4 py-3" /></tr></thead>
+            <thead className="border-b border-theme-border bg-subtle text-xs text-text-secondary"><tr><th className="px-4 py-3">{t('signal.user')}</th><th className="px-4 py-3">{t('signal.readiness')}</th><th className="px-4 py-3">{t('signal.bestScore')}</th><th className="px-4 py-3">{t('signal.passRate')}</th><th className="px-4 py-3">{t('signal.recommendedAction')}</th><th className="px-4 py-3" /></tr></thead>
             <tbody>{visible.map(user => <AnalyticsRow key={user.id} user={user} sending={sending} onSend={setSendTarget} />)}</tbody>
           </table>
         </div>
@@ -103,7 +103,7 @@ function CohortCard({ band, count }) {
 function Readiness({ user }) {
   const { t } = useI18n()
   const info = readinessPresentation[user.band]
-  return <div className="min-w-[120px]"><div className="flex items-center justify-between gap-2"><strong className="num text-lg" style={{ color: info.color }}>{user.readinessScore}</strong><span className="text-[11px] text-text-secondary">{bandLabel(user.band, t)}</span></div><div className="h-1.5 overflow-hidden rounded-full bg-[#EAE5D8]"><div className="h-full rounded-full" style={{ width: `${user.readinessScore}%`, backgroundColor: info.color }} /></div></div>
+  return <div className="min-w-[120px]"><div className="flex items-center justify-between gap-2"><strong className="num text-lg" style={{ color: info.color }}>{user.readinessScore}</strong><span className="text-[11px] text-text-secondary">{bandLabel(user.band, t)}</span></div><div className="h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full" style={{ width: `${user.readinessScore}%`, backgroundColor: info.color }} /></div></div>
 }
 
 function AnalyticsRow({ user, sending, onSend }) {

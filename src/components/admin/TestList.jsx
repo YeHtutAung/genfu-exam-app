@@ -14,7 +14,7 @@ export default function TestList({ tests, categories, onToggleActive, onDelete }
         {categories.map(category => <Button key={category.id} onClick={() => setCategoryId(category.id)} variant={categoryId === category.id ? 'primary' : 'outline'} size="sm" className="rounded-full">{field(category, 'name')}</Button>)}
       </div>
       <div className="hidden overflow-hidden rounded-2xl border border-theme-border bg-surface lg:block">
-        <table className="w-full text-left text-sm"><thead className="border-b border-theme-border bg-[#FAF8F3] text-xs text-text-secondary"><tr><th className="px-5 py-3">{t('signal.tableTest')}</th><th className="px-5 py-3">{t('signal.tableStructure')}</th><th className="px-5 py-3">{t('signal.tableStatus')}</th><th className="px-5 py-3 text-right">{t('signal.tableActions')}</th></tr></thead><tbody>{visible.map(test => <TestRow key={test.id} test={test} onToggleActive={onToggleActive} onDelete={onDelete} />)}</tbody></table>
+        <table className="w-full text-left text-sm"><thead className="border-b border-theme-border bg-subtle text-xs text-text-secondary"><tr><th className="px-5 py-3">{t('signal.tableTest')}</th><th className="px-5 py-3">{t('signal.tableStructure')}</th><th className="px-5 py-3">{t('signal.tableStatus')}</th><th className="px-5 py-3 text-right">{t('signal.tableActions')}</th></tr></thead><tbody>{visible.map(test => <TestRow key={test.id} test={test} onToggleActive={onToggleActive} onDelete={onDelete} />)}</tbody></table>
       </div>
       <div className="space-y-3 lg:hidden">{visible.map(test => <TestCard key={test.id} test={test} onToggleActive={onToggleActive} onDelete={onDelete} />)}</div>
     </div>
@@ -29,7 +29,7 @@ function TestTitle({ test }) {
 function Toggle({ active, onClick }) {
   const { t } = useI18n()
   const label = active ? t('signal.enabled') : t('signal.disabled')
-  return <button type="button" role="switch" aria-checked={active} aria-label={label} onClick={onClick} className="inline-flex items-center gap-2 whitespace-nowrap text-xs font-semibold text-text-secondary"><span aria-hidden="true" className={`relative h-6 w-11 shrink-0 overflow-hidden rounded-full transition-colors ${active ? 'bg-correct' : 'bg-[#D9D2C4]'}`}><span className={`absolute left-1 top-1 h-4 w-4 rounded-full bg-white shadow transition-transform ${active ? 'translate-x-5' : 'translate-x-0'}`} /></span><span>{label}</span></button>
+  return <button type="button" role="switch" aria-checked={active} aria-label={label} onClick={onClick} className="inline-flex items-center gap-2 whitespace-nowrap text-xs font-semibold text-text-secondary"><span aria-hidden="true" className={`relative h-6 w-11 shrink-0 overflow-hidden rounded-full transition-colors ${active ? 'bg-correct' : 'bg-edge'}`}><span className={`absolute left-1 top-1 h-4 w-4 rounded-full bg-white shadow transition-transform ${active ? 'translate-x-5' : 'translate-x-0'}`} /></span><span>{label}</span></button>
 }
 
 function Actions({ test, onToggleActive, onDelete }) {

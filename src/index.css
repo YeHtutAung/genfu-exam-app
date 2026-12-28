@@ -15,6 +15,18 @@
     --color-ai: 109 74 224;
     --color-warning: 228 137 15;
     --color-border: 231 225 212;
+    --color-muted: 234 229 216;
+    --color-muted-hover: 221 214 199;
+    --color-subtle: 250 248 243;
+    --color-edge: 217 210 196;
+    --color-edge-strong: 198 190 172;
+    --color-tint-primary: 238 241 254;
+    --color-tint-correct: 231 246 237;
+    --color-tint-wrong: 253 236 234;
+    --color-tint-warning: 253 243 227;
+    --color-tint-warning-edge: 244 224 188;
+    --color-tint-ai: 245 241 254;
+    --color-tint-ai-edge: 227 217 251;
   }
 
   .dark {
@@ -29,6 +41,18 @@
     --color-ai: 167 143 245;
     --color-warning: 242 174 73;
     --color-border: 62 58 48;
+    --color-muted: 62 58 48;
+    --color-muted-hover: 76 71 59;
+    --color-subtle: 30 27 20;
+    --color-edge: 92 86 72;
+    --color-edge-strong: 112 105 88;
+    --color-tint-primary: 46 47 56;
+    --color-tint-correct: 44 57 41;
+    --color-tint-wrong: 67 46 37;
+    --color-tint-warning: 65 53 32;
+    --color-tint-warning-edge: 92 75 42;
+    --color-tint-ai: 38 34 44;
+    --color-tint-ai-edge: 83 73 98;
   }
 
   body {

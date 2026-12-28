@@ -126,7 +126,7 @@ export default function Study() {
           <div className="mx-auto max-w-3xl">
             {/* Top bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <Badge tone="ai" className="bg-[#F0EAFE] px-3 py-1 font-semibold">
+              <Badge tone="ai" className="px-3 py-1 font-semibold">
                 <Icon name="book" className="h-3.5 w-3.5" />
                 {t('study.mode')}
               </Badge>
