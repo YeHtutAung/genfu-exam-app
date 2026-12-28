@@ -1,6 +1,7 @@
 import ImageRenderer from '../signs/ImageRenderer'
 import Card from '../ui/Card'
 import Badge from '../ui/Badge'
+import { VerdictIcon, VerdictPill } from './AnswerVerdict'
 import { useI18n } from '../../lib/i18n'
 import { scoreQuestion } from '../../lib/attempts'
 
@@ -14,60 +15,53 @@ export default function ReviewItem({ question, answerMap, showPoints = false, an
   const isScenario = question.type === 'scenario'
   const hint = field(question, 'hint')
   const givenLabel = answerLabel || t('common.yourAnswer')
-  const scored = showPoints ? scoreQuestion(question, answerMap) : null
+  const scored = scoreQuestion(question, answerMap)
 
-  const extras = (showPoints || missedBefore) && (
-    <div className="mb-1 flex flex-wrap items-center gap-2">
-      {scored && (
-        <Badge tone={scored.status === 'correct' ? 'correct' : scored.status === 'unanswered' ? 'warning' : 'wrong'} className="num">
+  const verdict = (
+    <div className="mb-1.5 flex flex-wrap items-center gap-2">
+      <VerdictPill status={scored.status} />
+      {showPoints && (
+        <Badge tone={scored.status === 'correct' ? 'correct' : scored.status === 'unanswered' ? 'default' : 'wrong'} className="num">
           {t('student.pointsEarned', { earned: scored.earned, possible: scored.possible })}
         </Badge>
       )}
-      {scored?.status === 'unanswered' && <Badge tone="warning">{t('common.unanswered')}</Badge>}
       {missedBefore && <Badge tone="ai">{t('student.missedBefore')}</Badge>}
     </div>
   )
 
   if (isScenario) {
-    const allCorrect = question.sub_questions.every(sq => answerMap[sq.id]?.is_correct)
     return (
       <Card>
-        <div className="flex items-start gap-3">
-          <Badge tone={allCorrect ? 'correct' : 'wrong'} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full px-0 py-0 text-sm font-bold">
-            {allCorrect ? '○' : '×'}
+        <div className="min-w-0">
+          {verdict}
+          <Badge tone="ai" className="mb-1 rounded">
+            {showPoints && <span className="font-medium">{t('common.questionShort')}{question.question_number} · </span>}
+            {t('exam.dangerScenario')} ({question.points}{t('common.points')})
           </Badge>
-          <div className="min-w-0 flex-1">
-            {extras}
-            <Badge tone="ai" className="mb-1 rounded">
-              {showPoints && <span className="font-medium">{t('common.questionShort')}{question.question_number} · </span>}
-              {t('exam.dangerScenario')} ({question.points}{t('common.points')})
-            </Badge>
-            <p className="text-sm text-text-primary mt-1 font-jp">{field(question, 'question')}</p>
+          <p className="text-sm text-text-primary mt-1 font-jp">{field(question, 'question')}</p>
 
-            {question.image && (
-              <div className="my-2">
-                <ImageRenderer image={question.image} />
-              </div>
-            )}
-
-            <div className="mt-2 space-y-1">
-              {question.sub_questions.map(sq => {
-                const a = answerMap[sq.id]
-                return (
-                  <div key={sq.id} className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className={a?.is_correct ? 'text-correct font-semibold' : 'text-wrong font-semibold'}>
-                      {a?.is_correct ? '○' : '×'}
-                    </span>
-                    <span className="text-text-secondary">({sq.sub_number})</span>
-                    <span className="text-text-primary">{field(sq, 'text')}</span>
-                    <span className="text-text-secondary sm:ml-auto">
-                      {givenLabel}: {a?.user_answer === true ? '○' : a?.user_answer === false ? '×' : '—'}
-                      {' '}/ {t('common.correct')}: {sq.answer ? '○' : '×'}
-                    </span>
-                  </div>
-                )
-              })}
+          {question.image && (
+            <div className="my-2">
+              <ImageRenderer image={question.image} />
             </div>
+          )}
+
+          <div className="mt-2 space-y-1">
+            {question.sub_questions.map(sq => {
+              const a = answerMap[sq.id]
+              const status = scored.subs.find(sub => sub.id === sq.id).status
+              return (
+                <div key={sq.id} className="flex flex-wrap items-center gap-2 text-xs">
+                  <VerdictIcon status={status} className="h-4 w-4" labelled />
+                  <span className="text-text-secondary">({sq.sub_number})</span>
+                  <span className="text-text-primary">{field(sq, 'text')}</span>
+                  <span className="text-text-secondary sm:ml-auto">
+                    {givenLabel}: {a?.user_answer === true ? '○' : a?.user_answer === false ? '×' : t('exam.unansweredAnswer')}
+                    {' '}/ {t('common.correctAnswer')}: {sq.answer ? '○' : '×'}
+                  </span>
+                </div>
+              )
+            })}
           </div>
         </div>
       </Card>
@@ -76,40 +70,36 @@ export default function ReviewItem({ question, answerMap, showPoints = false, an
 
   // Standard question
   const a = answerMap[question.id]
-  const correct = a?.is_correct
+  const correct = scored.status === 'correct'
+  const givenTone = correct ? 'text-correct' : scored.status === 'wrong' ? 'text-wrong' : 'text-text-secondary'
 
   return (
     <Card>
-        <div className="flex items-start gap-3">
-          <Badge tone={correct ? 'correct' : 'wrong'} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full px-0 py-0 text-sm font-bold">
-            {correct ? '○' : '×'}
-          </Badge>
-        <div className="min-w-0 flex-1">
-          {extras}
-          <p className="text-sm text-text-primary font-jp">
-            <span className="font-medium text-text-secondary">{t('common.questionShort')}{question.question_number}.</span>{' '}
-            {field(question, 'question')}
-          </p>
+      <div className="min-w-0">
+        {verdict}
+        <p className="text-sm text-text-primary font-jp">
+          <span className="font-medium text-text-secondary">{t('common.questionShort')}{question.question_number}.</span>{' '}
+          {field(question, 'question')}
+        </p>
 
-          {question.image && (
-            <div className="my-2">
-              <ImageRenderer image={question.image} />
-            </div>
-          )}
-
-          <div className="mt-1 flex flex-wrap gap-2 text-xs sm:gap-4">
-            <span className={a?.user_answer === question.answer ? 'text-correct font-semibold' : 'text-wrong font-semibold'}>
-              {givenLabel}: {a?.user_answer === true ? '○' : a?.user_answer === false ? '×' : t('exam.unansweredAnswer')}
-            </span>
-            <span className="text-text-secondary">
-              {t('common.correct')}: {question.answer ? '○' : '×'}
-            </span>
+        {question.image && (
+          <div className="my-2">
+            <ImageRenderer image={question.image} />
           </div>
+        )}
 
-          {!correct && hint && (
-            <p className="mt-1 text-xs text-primary">{hint}</p>
-          )}
+        <div className="mt-1 flex flex-wrap gap-2 text-xs sm:gap-4">
+          <span className={`font-semibold ${givenTone}`}>
+            {givenLabel}: {a?.user_answer === true ? '○' : a?.user_answer === false ? '×' : t('exam.unansweredAnswer')}
+          </span>
+          <span className="text-text-secondary">
+            {t('common.correctAnswer')}: {question.answer ? '○' : '×'}
+          </span>
         </div>
+
+        {!correct && hint && (
+          <p className="mt-1 text-xs text-primary">{hint}</p>
+        )}
       </div>
     </Card>
   )
