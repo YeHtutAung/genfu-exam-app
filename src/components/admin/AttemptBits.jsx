@@ -19,9 +19,9 @@ export function Counts({ summary }) {
   const { t } = useI18n()
   return (
     <span className="inline-flex flex-wrap gap-2">
-      <span className="text-correct" title={t('common.correct')}>○ {summary.correct}</span>
-      <span className="text-wrong" title={t('common.wrong')}>× {summary.wrong}</span>
-      <span className="text-warning" title={t('common.unanswered')}>— {summary.unanswered}</span>
+      <span className="text-correct" title={t('common.correct')}>✓ {summary.correct}</span>
+      <span className="text-wrong" title={t('common.wrong')}>✗ {summary.wrong}</span>
+      <span className="text-text-secondary" title={t('common.unanswered')}>— {summary.unanswered}</span>
     </span>
   )
 }

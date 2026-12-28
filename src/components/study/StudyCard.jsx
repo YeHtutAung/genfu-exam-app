@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import ImageRenderer from '../signs/ImageRenderer'
 import AIExplanation from './AIExplanation'
+import { VerdictBanner, VerdictIcon } from '../exam/AnswerVerdict'
 import BookmarkButton from '../ui/BookmarkButton'
 import Icon from '../ui/Icon'
 import useReducedMotion from '../../hooks/useReducedMotion'
@@ -33,7 +34,15 @@ export default function StudyCard({ question, onAnswer, userAnswer }) {
     sq => userAnswer?.[sq.id] !== undefined
   )
 
-  const showResult = isScenario ? scenarioComplete : revealed
+  // The answer check stops a verdict flashing on the next question before remount
+  const showResult = isScenario ? scenarioComplete : revealed && userAnswer?.value !== undefined
+
+  const correctParts = isScenario
+    ? question.sub_questions.filter(sq => userAnswer?.[sq.id] === sq.answer).length
+    : 0
+  const isCorrect = isScenario
+    ? correctParts === question.sub_questions.length
+    : userAnswer?.value === question.answer
 
   return (
     <div className="rounded-2xl border border-theme-border bg-surface p-5 shadow-[0_1px_2px_rgba(23,21,15,0.04)] sm:p-6">
@@ -82,6 +91,14 @@ export default function StudyCard({ question, onAnswer, userAnswer }) {
           correctAnswer={question.answer}
           reduced={reduced}
         />
+      )}
+
+      {showResult && (
+        <VerdictBanner status={isCorrect ? 'correct' : 'wrong'}>
+          {isScenario
+            ? t('study.partsCorrect', { correct: correctParts, total: question.sub_questions.length })
+            : !isCorrect && `${t('common.correctAnswer')}: ${question.answer ? '○' : '×'}`}
+        </VerdictBanner>
       )}
 
       {/* Hint card — shown after answering */}
@@ -156,10 +173,15 @@ function ScenarioAnswers({ subQuestions, onAnswer, showResult, userAnswer, reduc
     <div className="space-y-3">
       {subQuestions.map(sq => (
         <div key={sq.id} className="rounded border border-theme-border bg-surface p-3">
-          <p className="mb-2 text-sm text-text-primary">
-            <span className="font-medium text-text-secondary">({sq.sub_number})</span>{' '}
-            {field(sq, 'text')}
-          </p>
+          <div className="mb-2 flex items-start gap-2">
+            {showResult && (
+              <VerdictIcon status={userAnswer[sq.id] === sq.answer ? 'correct' : 'wrong'} labelled />
+            )}
+            <p className="min-w-0 text-sm text-text-primary">
+              <span className="font-medium text-text-secondary">({sq.sub_number})</span>{' '}
+              {field(sq, 'text')}
+            </p>
+          </div>
           <div className="flex flex-wrap gap-2">
             <StudyAnswerButton
               label="○"
@@ -199,20 +221,21 @@ function StudyAnswerButton({ label, value, userAnswer, correctAnswer, showResult
 
   let stateClasses = ''
   let animateProps = {}
-  let label_suffix = null
+  // Shown under ○ / ×, so the learner's choice and the right answer are named
+  const caption = !showResult ? null
+    : isUserAnswer ? t('common.yourAnswer')
+    : isCorrect ? t('common.correctAnswer')
+    : null
 
   if (showResult) {
     if (isUserCorrect) {
       stateClasses = 'border-correct bg-tint-correct text-correct font-semibold'
       animateProps = reduced ? {} : { scale: [1, 1.05, 1] }
-      label_suffix = <span className="ml-2 text-xs">✓ {t('common.correct')}</span>
     } else if (isUserWrong) {
       stateClasses = 'border-wrong bg-tint-wrong text-wrong font-semibold'
       animateProps = reduced ? {} : { x: [-8, 8, -8, 8, 0] }
-      label_suffix = <span className="text-xs ml-1">{t('study.yourAnswer')}</span>
     } else if (isCorrectNotSelected) {
       stateClasses = 'border-correct bg-tint-correct text-correct font-semibold'
-      label_suffix = <span className="text-xs ml-1">✓</span>
     } else {
       stateClasses = 'border-theme-border bg-bg text-text-secondary'
     }
@@ -240,7 +263,7 @@ function StudyAnswerButton({ label, value, userAnswer, correctAnswer, showResult
           className={`flex min-h-11 min-w-14 items-center justify-center rounded-xl border-[1.5px] px-3 text-sm transition-all ${stateClasses} ${cursorClass}`}
         >
           {label}
-          {label_suffix}
+          {caption && <span className="ml-1.5 text-xs text-text-primary">{caption}</span>}
         </motion.button>
       </motion.div>
     )
@@ -252,10 +275,10 @@ function StudyAnswerButton({ label, value, userAnswer, correctAnswer, showResult
         whileTap={showResult ? {} : { scale: 0.97 }}
         onClick={onClick}
         disabled={showResult}
-        className={`h-[76px] w-full rounded-xl border-[1.5px] py-2 text-[34px] font-bold leading-none transition-all ${stateClasses} ${cursorClass}`}
+        className={`min-h-[76px] w-full rounded-xl border-[1.5px] py-2 text-[34px] font-bold leading-none transition-all ${stateClasses} ${cursorClass}`}
       >
-        {label}
-        {label_suffix}
+        <span className="block">{label}</span>
+        {caption && <span className="mt-1.5 block text-xs leading-tight text-text-primary">{caption}</span>}
       </motion.button>
     </motion.div>
   )
