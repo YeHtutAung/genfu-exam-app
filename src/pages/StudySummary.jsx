@@ -209,7 +209,7 @@ export default function StudySummary() {
     <PageTransition>
       <div className="min-h-screen bg-bg px-4 py-6">
         <div className="mx-auto max-w-3xl">
-          <Breadcrumbs items={[{ label: t('study.completed') }]} />
+          <Breadcrumbs items={[{ label: t('history.title'), to: '/history' }, { label: t('study.completed') }]} />
           <ScoreCard
             score={session.score ?? 0}
             totalPoints={test.total_points ?? 50}
