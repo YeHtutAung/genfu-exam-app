@@ -6,7 +6,7 @@ import { calculateReadiness } from '../lib/readiness'
 const PAGE_SIZE = 1000 // PostgREST returns at most 1000 rows per request by default
 const IN_CHUNK = 100   // keep `in (...)` filters short enough for the URL
 
-async function fetchAllRows(buildQuery) {
+export async function fetchAllRows(buildQuery) {
   const rows = []
   for (let from = 0; ; from += PAGE_SIZE) {
     const { data, error } = await buildQuery().range(from, from + PAGE_SIZE - 1)

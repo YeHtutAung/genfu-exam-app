@@ -20,6 +20,7 @@ const StudySummary = lazy(() => import('./pages/StudySummary'))
 const Results = lazy(() => import('./pages/Results'))
 const Tips = lazy(() => import('./pages/Tips'))
 const Bookmarks = lazy(() => import('./pages/Bookmarks'))
+const History = lazy(() => import('./pages/History'))
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'))
 const Upload = lazy(() => import('./pages/admin/Upload'))
 const UploadPreview = lazy(() => import('./pages/admin/UploadPreview'))
@@ -74,6 +75,9 @@ function AppRoutes({ theme, toggleTheme }) {
             } />
             <Route path="/bookmarks" element={
               <ProtectedRoute><Bookmarks /></ProtectedRoute>
+            } />
+            <Route path="/history" element={
+              <ProtectedRoute><History /></ProtectedRoute>
             } />
 
             {/* Admin only */}

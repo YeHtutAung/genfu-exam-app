@@ -1218,6 +1218,18 @@ const sessionTranslations = {
 
 const studentTranslations = {
   ja: {
+    history: {
+      title: '受験履歴',
+      nav: '履歴',
+      description: 'これまでの試験モードと学習モードの結果です。選ぶと詳しい結果を見られます。',
+      loadError: '履歴を読み込めませんでした。',
+      retry: 'もう一度試す',
+      emptyDetail: 'テストを最後まで終えると、ここに表示されます。',
+      noneMatch: '該当する記録はありません',
+      showMore: 'さらに表示（残り{count}件）',
+      testUnavailable: '現在利用できないテスト',
+      testUnavailableDetail: '詳しい結果は表示できません',
+    },
     student: {
       eyebrow: '受講者の詳細', viewAttempts: '受験履歴', joined: '登録日 {date}', lastActive: '最終受験 {date}',
       latestScore: '最新の点数', pointsToPass: '合格まであと{count}点', atPassLine: '合格ライン以上', testsPassed: '合格したテスト', ofTotal: '{count} / {total}',
@@ -1233,6 +1245,18 @@ const studentTranslations = {
     },
   },
   en: {
+    history: {
+      title: 'Attempt history',
+      nav: 'History',
+      description: 'Your past exam and study results. Choose one to see the details.',
+      loadError: 'Your history could not be loaded.',
+      retry: 'Try again',
+      emptyDetail: 'Finish a test and it will show up here.',
+      noneMatch: 'No attempts match this filter',
+      showMore: 'Show more ({count} left)',
+      testUnavailable: 'Test no longer available',
+      testUnavailableDetail: "Details can't be shown",
+    },
     student: {
       eyebrow: 'Student detail', viewAttempts: 'Attempts', joined: 'Joined {date}', lastActive: 'last attempt {date}',
       latestScore: 'Latest score', pointsToPass: '{count} points short of passing', atPassLine: 'At or above the pass line', testsPassed: 'Tests passed', ofTotal: '{count} of {total}',
@@ -1248,6 +1272,18 @@ const studentTranslations = {
     },
   },
   my: {
+    history: {
+      title: 'ဖြေဆိုမှု မှတ်တမ်း',
+      nav: 'မှတ်တမ်း',
+      description: 'ယခင်ဖြေဆိုခဲ့သော စာမေးပွဲနှင့် လေ့လာမှု ရလဒ်များ။ အသေးစိတ်ကြည့်ရန် တစ်ခုကို ရွေးပါ။',
+      loadError: 'မှတ်တမ်းကို ဖွင့်၍မရပါ။',
+      retry: 'ထပ်ကြိုးစားရန်',
+      emptyDetail: 'စာမေးပွဲတစ်ခုကို ပြီးအောင်ဖြေပါက ဤနေရာတွင် ပေါ်လာပါမည်။',
+      noneMatch: 'ကိုက်ညီသော ဖြေဆိုမှု မရှိပါ',
+      showMore: 'ထပ်ပြရန် (ကျန် {count} ခု)',
+      testUnavailable: 'ယခု မရနိုင်တော့သော စာမေးပွဲ',
+      testUnavailableDetail: 'အသေးစိတ်ကို မပြနိုင်ပါ',
+    },
     student: {
       eyebrow: 'ကျောင်းသား အသေးစိတ်', viewAttempts: 'ဖြေဆိုမှုများ', joined: 'စာရင်းသွင်းသည့်ရက် {date}', lastActive: 'နောက်ဆုံးဖြေဆိုသည့်ရက် {date}',
       latestScore: 'နောက်ဆုံးရမှတ်', pointsToPass: 'အောင်ရန် {count} မှတ် လိုသည်', atPassLine: 'အောင်မှတ် နှင့်အထက်', testsPassed: 'အောင်ပြီးသော စာမေးပွဲ', ofTotal: '{total} ခုတွင် {count} ခု',

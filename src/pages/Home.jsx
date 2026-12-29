@@ -224,6 +224,9 @@ function LearnerDashboard({ tests, progress, field }) {
                 {t('home.simulation')}
               </Button>
             )}
+            <Button as={Link} to="/history" variant="outline" size="sm" className="rounded-lg">
+              {t('history.nav')}
+            </Button>
             <Button as={Link} to="/bookmarks" size="sm" className="rounded-lg">
               {t('home.bookmarks')}
             </Button>

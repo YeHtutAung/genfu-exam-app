@@ -274,7 +274,7 @@ export default function Results() {
     <PageTransition>
       <div className="min-h-screen bg-bg px-3 py-6 sm:px-4">
         <div className="mx-auto max-w-3xl">
-          <Breadcrumbs items={[{ label: t('exam.reviewTitle') }]} />
+          <Breadcrumbs items={[{ label: t('history.title'), to: '/history' }, { label: t('exam.reviewTitle') }]} />
           <ScoreCard
             score={session.score ?? 0}
             totalPoints={test?.total_points ?? 50}

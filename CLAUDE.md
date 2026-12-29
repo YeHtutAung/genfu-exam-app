@@ -72,6 +72,7 @@ Supabase
 /study/:testId       → Study mode
 /study/:testId/summary/:sessionId → Study summary (score + CTAs)
 /results/:sessionId  → Results + review
+/history             → Learner's own finished attempts, linking to the result pages
 /admin               → Admin dashboard (role: admin only)
 /admin/upload        → ZIP bundle upload
 /admin/upload/preview → Upload preview + confirm

@@ -50,6 +50,14 @@ export default function Header({ theme, toggleTheme }) {
               >
                 {t('common.home')}
               </Link>
+              <Link
+                to="/history"
+                className={`hidden text-sm font-semibold transition-colors sm:block ${
+                  isActive('/history') ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
+                }`}
+              >
+                {t('history.nav')}
+              </Link>
               {role === 'admin' && (
                 <Link
                   to="/admin"

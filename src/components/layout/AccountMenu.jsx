@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import useAuthStore from '../../store/authStore'
 import useToast from '../ui/useToast'
 import { useI18n } from '../../lib/i18n'
@@ -61,6 +62,14 @@ export default function AccountMenu({ theme, toggleTheme, placement = 'below' })
       {open && (
         <div className={`absolute z-50 w-[min(17rem,calc(100vw-2rem))] rounded-2xl border border-theme-border bg-bg p-4 text-text-primary shadow-xl ${position}`}>
           <p className="truncate text-xs font-semibold text-text-secondary">{user?.email}</p>
+
+          <Link
+            to="/history"
+            onClick={() => setOpen(false)}
+            className="mt-4 flex min-h-11 items-center justify-center rounded-xl border border-theme-border bg-surface text-sm font-bold text-text-primary transition-colors hover:border-primary/50"
+          >
+            {t('history.title')}
+          </Link>
 
           <OptionGroup
             label={t('language.label')}
