@@ -12,7 +12,7 @@ export default function UserList({ users, currentUserId, pendingUserId, onChange
 }
 
 function Avatar({ email }) { return <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#17150F] text-[11px] font-extrabold text-white">{email?.slice(0, 2).toUpperCase()}</span> }
-function Role({ role }) { const { t } = useI18n(); return <Badge className={role === 'admin' ? 'bg-[#17150F] text-white' : 'bg-muted text-text-secondary'}>{role === 'admin' ? t('admin.adminRole') : t('admin.userRole')}</Badge> }
+function Role({ role }) { const { t } = useI18n(); return <Badge tone={role === 'admin' ? 'admin' : 'muted'}>{role === 'admin' ? t('admin.adminRole') : t('admin.userRole')}</Badge> }
 function Score({ score }) { const tone = score >= 45 ? 'text-correct' : score >= 40 ? 'text-warning' : 'text-wrong'; return <strong className={`num ${score == null ? 'text-text-secondary' : tone}`}>{score ?? '—'}</strong> }
 
 function RoleAction({ user, isSelf, pending, onChangeRole, className = '' }) {
