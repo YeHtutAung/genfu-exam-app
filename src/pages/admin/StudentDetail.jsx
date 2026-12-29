@@ -80,7 +80,7 @@ export default function StudentDetail() {
       <p className="signal-eyebrow mt-4">{t('student.eyebrow')}</p>
       <div className="mt-1 flex flex-wrap items-center gap-3">
         <h1 className="break-all text-[24px] font-extrabold tracking-tight text-text-primary sm:text-[28px]">{profile.email}</h1>
-        {profile.role === 'admin' && <Badge className="bg-[#17150F] text-white">{t('admin.adminRole')}</Badge>}
+        {profile.role === 'admin' && <Badge tone="admin">{t('admin.adminRole')}</Badge>}
       </div>
       <p className="mt-1 text-sm text-text-secondary">
         {t('student.joined', { date: new Date(profile.created_at).toLocaleDateString(locale) })}

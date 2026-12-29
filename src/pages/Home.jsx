@@ -305,7 +305,7 @@ function ProgressBadge({ progress }) {
 
   if (examPassed) {
     return (
-      <Badge tone="correct" className="shrink-0 bg-correct text-white sm:ml-3">
+      <Badge tone="passed" className="shrink-0 sm:ml-3">
         {t('home.passed')} {examBest}{t('common.points')} ✓
       </Badge>
     )
